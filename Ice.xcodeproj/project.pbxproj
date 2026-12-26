@@ -497,7 +497,7 @@
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ice 2.app/Contents/MacOS/Ice 2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/azStatusBar.app/Contents/MacOS/azStatusBar";
 			};
 			name = Release;
 		};
@@ -710,8 +710,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				ICE_MINIMUM_SYSTEM_VERSION = 27.3.1;
 				INFOPLIST_FILE = App/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Ice 2";
-				INFOPLIST_KEY_CFBundleName = "Ice 2";
+				INFOPLIST_KEY_CFBundleDisplayName = azStatusBar;
+				INFOPLIST_KEY_CFBundleName = azStatusBar;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -720,7 +720,8 @@
 				);
 				MARKETING_VERSION = 3.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dragonapp.ice;
-				PRODUCT_NAME = "Ice 2";
+				PRODUCT_MODULE_NAME = Ice_2;
+				PRODUCT_NAME = azStatusBar;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = Ice/MenuBar/MenuBarAgentBridge.h;
 				SWIFT_VERSION = 5.0;
