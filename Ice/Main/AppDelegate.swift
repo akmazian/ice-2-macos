@@ -25,7 +25,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let model = SettingsModel()
     private lazy var menuBar = MenuBarController.live(model: model)
     private var terminationSignal: DispatchSourceSignal?
-    private let updates = UpdatesManager()
     private let selection = SettingsSelection()
     private var statusItem: NSStatusItem?
     private lazy var iceBar = IceBarPanel(model: model) { [weak self] item in
@@ -41,8 +40,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private lazy var settingsController = DragonSettingsWindowController(
         title: String(format: L("app.settings.windowTitle"), Constants.displayName),
         rootView: SettingsRoot(
-            panes: { [model, menuBar, updates, selection] in
-                SettingsPanes.panes(model: model, menuBar: menuBar, updater: updates.updater, selection: selection)
+            panes: { [model, menuBar, selection] in
+                SettingsPanes.panes(model: model, menuBar: menuBar, selection: selection)
             },
             selection: selection,
             menuBar: menuBar
@@ -66,8 +65,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Up to the first 3.4.0 test builds Settings could show the items as a list.
         UserDefaults.standard.removeObject(forKey: "MenuBarItemsDisplay")
         model.reconcileLoginItem()
-        updates.showUpdatesPane = { [weak self] in self?.showSettings(pane: "updates") }
-        updates.performSetup()
         installStatusItem()
         model.onHandChoice = { [weak self] in self?.iceBar.hide() }
         model.watchLaunches()
@@ -184,9 +181,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let standard = DragonAppMenu.Config(
             appName: Constants.displayName,
             onAbout: { [weak self] in self?.showSettings(pane: "about") },
-            onSettings: { [weak self] in self?.showSettings(pane: nil) },
-            // In a debug build this only opens the Updates pane.
-            onCheckForUpdates: { [weak self] in self?.updates.checkForUpdates() }
+            onSettings: { [weak self] in self?.showSettings(pane: nil) }
         )
         let menu = NSMenu()
         menu.items = IceMenu.items(model: model, standard: standard)

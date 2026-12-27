@@ -4,7 +4,6 @@
 //
 
 import DragonKit
-import DragonKitUpdates
 import SwiftUI
 
 /// Host-owned pane selection, so the app menu can open Settings on a given pane.
@@ -23,7 +22,6 @@ enum SettingsPanes {
     static func panes(
         model: SettingsModel,
         menuBar: MenuBarController,
-        updater: DragonUpdater,
         selection: SettingsSelection
     ) -> [AnySettingsPane] {
         [
@@ -47,7 +45,6 @@ enum SettingsPanes {
                 relaunch: relaunch
             ))),
             AnySettingsPane(WhatsNewSettingsPane(content: WhatsNewConfig.content)),
-            AnySettingsPane(UpdatesSettingsPane(updater: updater)),
             AnySettingsPane(AboutSettingsPane(content: AboutConfig.content)),
             AnySettingsPane(UninstallSettingsPane(
                 config: IceUninstallConfig.config(step: IceUninstallConfig.step(model: model, menuBar: menuBar)),
