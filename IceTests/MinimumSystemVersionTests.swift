@@ -23,7 +23,7 @@ struct MinimumSystemVersionTests {
         let release = project.components(separatedBy: "/* Release */ = {").dropFirst()
             .filter { $0.contains("PRODUCT_BUNDLE_IDENTIFIER = com.dragonapp.ice;") }
         #expect(release.count == 1, "exactly one Release configuration builds the shipped app")
-        #expect(release.first?.contains("ICE_MINIMUM_SYSTEM_VERSION = 27.3.1;") == true)
+        #expect(release.first?.contains("ICE_MINIMUM_SYSTEM_VERSION = 27.2.1;") == true)
         #expect(release.first?.contains("PRODUCT_NAME = azStatusBar;") == true)
     }
 
