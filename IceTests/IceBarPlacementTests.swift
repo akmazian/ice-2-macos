@@ -48,4 +48,27 @@ struct IceBarPlacementTests {
         #expect(bar.collectionBehavior == [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary])
         #expect(bar.level == .statusBar)
     }
+
+    /// With keyboard navigation on in System Settings, a panel that becomes key focuses its first
+    /// button, which drew a blue box around the first icon. Tab still goes to the icons.
+    @Test @MainActor func opensWithNoIconFocused() async throws {
+        let (legacy, suite) = ScratchDefaults.make(label: "IceBar")
+        defer { ScratchDefaults.destroy(suite) }
+        let model = SettingsModel(suiteName: suite, legacyDefaults: legacy)
+        let battery = try #require(MenuBarItem(id: "system:0", name: ""))
+        let bluetooth = try #require(MenuBarItem(id: "system:1", name: ""))
+        model.update(discovered: [battery, bluetooth])
+        for item in [battery, bluetooth] { model.setVisibility(.hide, for: item) }
+        try #require(model.hiddenItems.count == 2)
+        let bar = IceBarPanel(model: model, onPress: { _ in })
+        for _ in 0..<2 { // Also when it is opened again.
+            bar.toggle(anchorX: 600)
+            try await Task.sleep(for: .milliseconds(400))
+            try #require(bar.isVisible)
+            #expect(bar.firstResponder === bar, "\(String(describing: bar.firstResponder))")
+            bar.selectNextKeyView(nil)
+            if NSApp.isFullKeyboardAccessEnabled { #expect(bar.firstResponder !== bar) }
+            bar.hide()
+        }
+    }
 }

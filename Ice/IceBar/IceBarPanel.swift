@@ -88,6 +88,8 @@ final class IceBarPanel: NSPanel {
         applyName()
         layOut()
         makeKeyAndOrderFront(nil)
+        // With keyboard navigation on, macOS focuses the first icon and draws a ring around it.
+        makeFirstResponder(nil)
         installMonitors()
         missionControl.start(isOpen: { [weak self] in self?.isVisible ?? false }, close: { [weak self] in self?.hide() })
     }
@@ -240,6 +242,7 @@ struct IceBarView: View {
                     ItemIcon(item: item, size: 20)
                         .frame(width: 32, height: 28)
                         .contentShape(Rectangle())
+                        .contentShape(.focusEffect, RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(.plain)
                 .help(ItemAppearance.name(for: item))
